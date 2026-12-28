@@ -19,9 +19,18 @@ lint:
 dev:
     uv run --env-file .env uvicorn app:app --port 5004
 
-# Deploy the working tree: prod promotes it, staging makes a preview.
+# The fixed address of the staging adapter; the staging Discord application posts to it.
+staging := "wc3-gym-discord-bot-staging.vercel.app"
+
+# Deploy the working tree: prod promotes it, staging makes a preview and moves the staging address to it.
 deploy env="prod":
-    npx vercel deploy --archive=tgz {{ if env == "prod" { "--prod" } else { "" } }}
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [ "{{ env }}" = prod ]; then exec npx vercel deploy --archive=tgz --prod; fi
+    # stdout is the preview's URL, or under an agent a JSON report that holds it
+    out=$(npx vercel deploy --archive=tgz)
+    url=$(grep -om1 'https://[a-z0-9-]*\.vercel\.app' <<<"$out")
+    npx vercel alias set "$url" {{ staging }}
 
 # Regenerate docs/okf/index.html, the graph viewer that GitHub Pages serves. Node colours per concept type.
 okf-graph:

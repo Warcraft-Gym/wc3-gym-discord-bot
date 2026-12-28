@@ -17,12 +17,14 @@ It is one Starlette route on Vercel. A one-file Python function cold starts in a
 2. Set the two environment values on the project.
 3. In the Developer Portal, set the Interactions Endpoint URL to `https://<project>.vercel.app/interactions`. Discord sends a PING; the save succeeds when the adapter answers it.
 
+Production and staging each have their own Discord application. The project holds the two values once for Production and once for Preview, and the staging application's Interactions Endpoint URL is the staging address (`staging` in the `justfile`) plus `/interactions`.
+
 ## Run
 
 ```
 just test
 just dev      # needs .env with the two values
-just deploy staging
+just deploy staging   # a preview, served at the staging address
 ```
 
 ## Cast reminders

@@ -4,7 +4,7 @@ title: The backend contract, as consumed here
 description: The two backend routes this repository calls, the one Worker route the backend calls, the headers they need, and the environment values on each side.
 resource: ../../../app.py
 tags: [backend]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-23T06:10:00Z }
+generated: { by: claude-code/claude-fable-5-2, at: 2026-12-28T17:30:00Z }
 sources:
   - id: app
     resource: ../../../app.py
@@ -33,8 +33,8 @@ The Worker clamps the stored time to at most 24 hours ahead, the same clamp it a
 
 | Where | Name | Meaning |
 |---|---|---|
-| the adapter | `DISCORD_PUBLIC_KEY` | the application's public key from the Developer Portal; the backend holds the same value |
-| the adapter | `BACKEND_URL` | the interactions route in full |
+| the adapter | `DISCORD_PUBLIC_KEY` | the public key of the target's application from the Developer Portal, one value for production and one for staging; the backend of the same target holds the same value |
+| the adapter | `BACKEND_URL` | the interactions route in full, of the backend of the same target |
 | the Worker | `BACKEND_API_URL` | the backend origin |
 | the Worker | `CRON_SECRET` | the bearer the backend's cast-reminder route checks, which the backend holds as `CLOUDFLARE_CRON_SECRET`, and the bearer the Worker checks on the backend's push |
 
