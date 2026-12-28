@@ -1,5 +1,9 @@
 # Bundle history
 
+## 2026-12-28
+
+* **Update**: a push to `main` deploys staging and a published GitHub Release deploys production, for the adapter and for the Worker; the staging Discord application posts to the staging address. [Overview](overview.md), [deploy](runbooks/deploy.md), [the Worker](concepts/cast-reminder-worker.md), [the backend contract](concepts/backend-contract.md).
+
 ## 2026-10-23
 
 * **Update**: the Worker ticks every minute, calls the backend once the stored next run has come and at least once a day, and accepts the backend's push on `POST /next-run`. [The Worker](concepts/cast-reminder-worker.md), [the backend contract](concepts/backend-contract.md), [the cron decision](decisions/cron-outside-vercel.md), [the staging pitfall](pitfalls/staging-worker-ran-the-cron.md), [run locally](runbooks/run-locally.md), [overview](overview.md).

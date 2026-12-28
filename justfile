@@ -19,7 +19,15 @@ lint:
 dev:
     uv run --env-file .env uvicorn app:app --port 5004
 
-# Deploy the working tree: prod promotes it, staging makes a preview.
+# Release main to production: a GitHub Release tagged vYYYY.MM.DD.N, the UTC date and that day's count from 1.
+release:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    day="v$(date -u +%Y.%m.%d)"
+    last=$(git ls-remote --tags --refs origin "refs/tags/$day.*" | awk -F. '{print $NF}' | sort -n | tail -1)
+    gh release create "$day.$((${last:-0} + 1))" --target main --generate-notes
+
+# Deploy the working tree by hand, outside the workflow: prod builds production, staging makes a preview.
 deploy env="prod":
     npx vercel deploy --archive=tgz {{ if env == "prod" { "--prod" } else { "" } }}
 

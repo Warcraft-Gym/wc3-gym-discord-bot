@@ -4,7 +4,7 @@ title: The cast-reminder Worker
 description: A Cloudflare Worker, not a Vercel cron, ticks every minute and calls the backend's reminder job once the next run the backend answered or pushed has come.
 resource: ../../../cron/index.js
 tags: [worker, deploy]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-23T06:10:00Z }
+generated: { by: claude-code/claude-fable-5-2, at: 2026-12-28T18:00:00Z }
 sources:
   - id: worker
     resource: ../../../cron/index.js
@@ -60,4 +60,4 @@ Each environment binds its own namespace: `kv_namespaces` is not inherited. Crea
 
 # Deploy
 
-`deploy-cron.yml` runs `just cron test` and `just cron deploy` for both environments on every merge that touches `cron/`. It needs the repository secrets for the Cloudflare token and the account id. By hand: `cd cron && just deploy staging`. Watch a run with `npx wrangler@3.114.17 tail` in `cron/`, with `--env staging` for staging.
+`deploy-cron.yml` runs `just cron test` and then deploys one Worker: the staging Worker on a push to `main` that touches `cron/`, the production Worker on a published GitHub Release. It needs the repository secrets for the Cloudflare token and the account id. By hand: `cd cron && just deploy staging`. Watch a run with `npx wrangler@3.114.17 tail` in `cron/`, with `--env staging` for staging.
