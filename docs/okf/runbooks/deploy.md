@@ -4,7 +4,7 @@ title: Deploy the adapter and the Worker
 description: A push to main deploys staging and a published GitHub Release deploys production, for the adapter on Vercel and for the Worker on Cloudflare; just release publishes the Release.
 resource: ../../../justfile
 tags: [deploy]
-generated: { by: claude-code/claude-fable-5-2, at: 2026-12-28T18:00:00Z }
+generated: { by: claude-code/claude-fable-5-2, at: 2027-01-01T02:25:00Z }
 stale_after: 2027-06-28T00:00:00Z
 sources:
   - id: justfile
@@ -13,6 +13,9 @@ sources:
   - id: cron-justfile
     resource: ../../../cron/justfile
     title: just cron deploy
+  - id: adapter-workflow
+    resource: ../../../.github/workflows/deploy.yml
+    title: The adapter workflow
   - id: workflow
     resource: ../../../.github/workflows/deploy-cron.yml
     title: The Worker workflow
