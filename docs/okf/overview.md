@@ -4,7 +4,7 @@ title: wc3-gym-discord-bot
 description: The Discord interactions adapter of the Warcraft Gym league app, one small Starlette app on Vercel, plus the Cloudflare Worker that calls the backend's reminder job once it falls due.
 resource: https://github.com/Warcraft-Gym/wc3-gym-discord-bot
 tags: [discord, deploy]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-10-23T06:10:00Z }
+generated: { by: claude-code/claude-fable-5-2, at: 2026-12-28T18:00:00Z }
 sources:
   - id: readme
     resource: ../../README.md
@@ -24,10 +24,10 @@ Beside it, `cron/` is a Cloudflare Worker that ticks every minute and calls the 
 
 | Target | What |
 |---|---|
-| production | a Vercel project built from `main`; the Discord application's Interactions Endpoint URL points at it |
-| preview | `just deploy staging` by hand; no push builds one; Discord is not pointed at previews |
+| production | a Vercel project; a published GitHub Release on `main` builds it; the production Discord application's Interactions Endpoint URL points at it |
+| staging | a preview of `main` at the fixed staging address; a push to `main` that changes the adapter builds it; the staging Discord application's Interactions Endpoint URL points at that address |
 | local | `uv run just dev` on port 5004 |
-| the Worker | Cloudflare, one Worker for production and one for staging, both ticking every minute |
+| the Worker | Cloudflare, one Worker for production and one for staging, both ticking every minute; a push to `main` deploys the staging Worker, a Release the production Worker |
 
 # Layout
 

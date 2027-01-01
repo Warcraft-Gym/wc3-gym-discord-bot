@@ -17,17 +17,23 @@ It is one Starlette route on Vercel. A one-file Python function cold starts in a
 2. Set the two environment values on the project.
 3. In the Developer Portal, set the Interactions Endpoint URL to `https://<project>.vercel.app/interactions`. Discord sends a PING; the save succeeds when the adapter answers it.
 
+Production and staging each have their own Discord application. The project holds the two values once for Production and once for Preview, and the staging application's Interactions Endpoint URL is the staging address (`STAGING` in the workflow `deploy.yml`) plus `/interactions`.
+
+## Deploy
+
+Vercel builds nothing by itself. A push to `main` that changes the adapter builds staging. `just release` publishes a GitHub Release, which builds production and deploys the production Worker.
+
 ## Run
 
 ```
 just test
 just dev      # needs .env with the two values
-just deploy staging
+just release  # a GitHub Release of main: builds production
 ```
 
 ## Cast reminders
 
-`cron/` is a Cloudflare Worker that calls the backend's `GET /jobs/cast-reminders`, one Worker for prod and one for staging, each against its own backend. It ticks every minute and calls once the stored next run has come, and at least once a day; the backend pushes a new next run to the Worker's `POST /next-run` when it changes. Without the `STATE` KV binding, while nothing is stored in it, or once the stored time is more than ten minutes past, the Worker calls on every fifth minute. Both run on the same schedule, and each call can post in Discord, in the channels its backend's settings name. The workflow `deploy-cron.yml` runs `just cron test` and `just cron deploy` for both on every merge that touches `cron/`. It needs the repository secrets `CLOUDFLARE_WORKER_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Each Worker holds its own `CRON_SECRET`, set in the Cloudflare dashboard; the backend checks it as `CLOUDFLARE_CRON_SECRET` and sends it as the bearer of its push.
+`cron/` is a Cloudflare Worker that calls the backend's `GET /jobs/cast-reminders`, one Worker for prod and one for staging, each against its own backend. It ticks every minute and calls once the stored next run has come, and at least once a day; the backend pushes a new next run to the Worker's `POST /next-run` when it changes. Without the `STATE` KV binding, while nothing is stored in it, or once the stored time is more than ten minutes past, the Worker calls on every fifth minute. Both run on the same schedule, and each call can post in Discord, in the channels its backend's settings name. The workflow `deploy-cron.yml` runs `just cron test`, then deploys the staging Worker on every merge that touches `cron/` and the production Worker on every Release. It needs the repository secrets `CLOUDFLARE_WORKER_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. Each Worker holds its own `CRON_SECRET`, set in the Cloudflare dashboard; the backend checks it as `CLOUDFLARE_CRON_SECRET` and sends it as the bearer of its push.
 
 ```
 cd cron && npx wrangler@3.114.17 tail                  # watch prod runs
